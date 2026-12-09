@@ -31,7 +31,9 @@ Windows ── USB-CAN ── 雷达电机控制
 
 ## 从源码开始
 
-需要 Python 3.12 x64。此源码包不附带硬件固件、驱动二进制和安装程序；先阅读 [依赖与构建](docs/BUILD.md) 准备外部资源。
+当前部署版本为 **0.5.3**。源码现已包含驱动、AR6004 固件及 PCANBasic x64 DLL。其他电脑部署请优先阅读 **[新电脑部署指南](docs/DEPLOY.md)**；无需 Python 的完整离线运行包在 [Releases](https://github.com/6liunian/t40-radar-windows/releases/tag/v0.5.3-deploy)。
+
+源码运行需要 Python 3.12 x64。可执行 `Setup-Source.ps1 -InstallDevices` 安装依赖并配置设备（管理员 PowerShell）。先用 `py -3.12 tools/check_deployment.py` 校验资源。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -61,4 +63,4 @@ py -3.12 -m venv .venv
 
 ## 致谢
 
-参考了 [leommxj/dji-agras-radar](https://github.com/leommxj/dji-agras-radar) 的协议分析与实现，复用、修改了部分客户端和 Linux 驱动代码；Windows 原生传输、桌面控制台和网页界面在本项目中扩展实现。感谢原作者的工作。第三方声明见 [来源说明](THIRD_PARTY_NOTICES.md)；运行所需固件不随源码分发，见 [固件清单](native_windows/firmware/MANIFEST.md)。本项目非 DJI 官方软件。
+参考了 [leommxj/dji-agras-radar](https://github.com/leommxj/dji-agras-radar) 的协议分析与实现，复用、修改了部分客户端和 Linux 驱动代码；Windows 原生传输、桌面控制台和网页界面在本项目中扩展实现。感谢原作者的工作。第三方声明见 [来源说明](THIRD_PARTY_NOTICES.md)；运行所需固件已随部署资源提供，见 [固件清单](native_windows/firmware/MANIFEST.md)。本项目非 DJI 官方软件。

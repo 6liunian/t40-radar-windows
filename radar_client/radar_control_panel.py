@@ -554,14 +554,15 @@ class RadarControlPanel(WorkspaceLayout):
         self.rpm_scale.configure(state="disabled" if running else "normal")
         if snap["error"]:
             self.header_status.configure(text="连接错误", bg="#3a2022", fg="#f2a4a4")
-            self.status_text.configure(text=snap["error"], fg=DANGER)
+            links = f"CAN {'正常' if can_ok else '无新数据'}  |  UDP {'正常' if udp_ok else '无新数据'}"
+            self.status_text.configure(text=links + '\n' + snap["error"], fg=DANGER)
         elif snap["worker_ready"] and udp_ok and can_ok:
             self.header_status.configure(text="雷达在线", bg="#12382f", fg=ACCENT)
             state = "运行中" if snap["motor_running"] else "已停止"
             self.status_text.configure(text=f"{state}  |  UDP 正常  |  CAN 正常", fg=MUTED)
         elif snap["worker_ready"]:
-            self.header_status.configure(text="等待雷达数据", bg=SURFACE_2, fg=WARNING)
-            self.status_text.configure(text="PCAN 已打开，等待 UDP/CAN 数据", fg=MUTED)
+            self.header_status.configure(text="等待 UDP 数据" if can_ok else "等待 CAN 数据" if udp_ok else "等待雷达数据", bg=SURFACE_2, fg=WARNING)
+            self.status_text.configure(text=f"CAN {'正常' if can_ok else '等待数据'}  |  UDP {'正常' if udp_ok else '等待数据'}", fg=MUTED)
         else:
             self.header_status.configure(text="正在连接", bg=SURFACE_2, fg=MUTED)
         if snap.get('cloud_source')=='sectors' and snap['worker_ready'] and can_ok and not snap['error']:

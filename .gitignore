@@ -27,3 +27,13 @@ windows/pcan-basic-x64/
 setup/radar_accept.list
 tools/*-result.json
 tools/fault-metrics.json
+
+# Explicit deployment resources; other binary/log exclusions remain.
+!desktop/assets/drivers/
+!desktop/assets/drivers/**/
+!desktop/assets/drivers/**/*
+!native_windows/firmware/fw.ram.bin
+!native_windows/firmware/bdata.bin
+!windows/pcan-basic-x64/
+!windows/pcan-basic-x64/x64/
+!windows/pcan-basic-x64/x64/PCANBasic.dll

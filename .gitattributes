@@ -1,3 +1,12 @@
 * text=auto eol=lf
 *.ico binary
 *.png binary
+
+# Signed driver inputs must retain exact bytes (including INF line endings).
+desktop/assets/drivers/** binary
+*.bin binary
+*.dll binary
+*.exe binary
+*.sys binary
+*.cat binary
+*.cer binary

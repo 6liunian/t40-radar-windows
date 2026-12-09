@@ -4,7 +4,7 @@
 
 建议描述：DJI T40 radar Windows control panel, USBWLAN transport and point-cloud visualization.
 
-源码仓库不附带原安装包、固件与厂商驱动二进制。来源与许可范围见 THIRD_PARTY_NOTICES.md。
+源码仓库已包含构建与运行所需固件、厂商 DLL 和驱动。完整运行包单独发布至 Releases。来源与许可范围见 THIRD_PARTY_NOTICES.md。
 
 向自己的空 GitHub 仓库上传时，可在仓库根目录执行：
 

@@ -1,0 +1,72 @@
+[
+  {
+    "path": "desktop/assets/drivers/pcan/PCAN_USB.cat",
+    "size": 12470,
+    "sha256": "b2c31a73ebdb34f3b878951a8c3fd0a34c6e40d04f04a05fdf0df8b43b865aee"
+  },
+  {
+    "path": "desktop/assets/drivers/pcan/pcan_usb.inf",
+    "size": 10759,
+    "sha256": "549137f36d1951d8cc1a6a95248b4965f12f7baf2ecb637e63b79655997cfdbb"
+  },
+  {
+    "path": "desktop/assets/drivers/pcan/PCAN_USB.sys",
+    "size": 549592,
+    "sha256": "58960d16dad2148cbadfb28efd81a45166894b886e01f28086f5631d11fb7704"
+  },
+  {
+    "path": "desktop/assets/drivers/tap/devcon.exe",
+    "size": 116216,
+    "sha256": "bee3a63db18565ab77ad5714594b658c1d47c7e475009b25d430df9ed634ea46"
+  },
+  {
+    "path": "desktop/assets/drivers/tap/OemVista.inf",
+    "size": 7630,
+    "sha256": "1327ab3a8c50691f04bea8e2ca356c5b604092a719e219464f8cc4b42e192de9"
+  },
+  {
+    "path": "desktop/assets/drivers/tap/tap0901.cat",
+    "size": 11882,
+    "sha256": "ee062e5ef2743ceab10c64830e4cefe52e35cc1ece85947ac4e61ddd1c0b05f7"
+  },
+  {
+    "path": "desktop/assets/drivers/tap/tap0901.sys",
+    "size": 41000,
+    "sha256": "581dcaace05d5c1ac9512457ff50565aca5d904d2c209bd3fc369ca4d4a0d2b1"
+  },
+  {
+    "path": "desktop/assets/drivers/winusb/device-catalog.cer",
+    "size": 1511,
+    "sha256": "6b65034995093f7973a9e8183d0ee616a017cb4284805c70fdaf063d2ac0e6be"
+  },
+  {
+    "path": "desktop/assets/drivers/winusb/USBWLAN.cat",
+    "size": 4993,
+    "sha256": "f16960074b64d142e61c5b0833b13f9b0e1419b801e95bec22b0f6f057ab011a"
+  },
+  {
+    "path": "desktop/assets/drivers/winusb/usbwlan.inf",
+    "size": 4750,
+    "sha256": "ed4641d6ffa1cd65ec9991d01ae13c96682ac83df7d4cf251158fb2a3fd6f57b"
+  },
+  {
+    "path": "native_windows/firmware/bdata.bin",
+    "size": 6144,
+    "sha256": "590b23c1a477cc7b4ab8b3f5f4fec26820fe80ef6a283aa3a3e553b13523c73d"
+  },
+  {
+    "path": "native_windows/firmware/fw.ram.bin",
+    "size": 45222,
+    "sha256": "c2ea9b6fcadccd268fd8838f68a9cff80a6020f1dd60095a3a59bd8f437445f1"
+  },
+  {
+    "path": "native_windows/firmware/MANIFEST.md",
+    "size": 531,
+    "sha256": "dba2be22623eb9d8e2ba4a8e74ecae9f0defa508702dd129b818cf7a7a06a1eb"
+  },
+  {
+    "path": "windows/pcan-basic-x64/x64/PCANBasic.dll",
+    "size": 731240,
+    "sha256": "2f273d021197e30d7b44fffde8587e5d4b138b41f6a3c1f27d994b53feeb538e"
+  }
+]

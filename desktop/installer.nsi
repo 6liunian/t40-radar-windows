@@ -3,17 +3,17 @@ Unicode true
 !include "x64.nsh"
 !include "FileFunc.nsh"
 !define PRODUCT "T40 雷达控制台"
-!define VERSION "0.5.2"
+!define VERSION "0.5.3"
 Name "${PRODUCT} ${VERSION}"
 OutFile "..\release\T40Radar-Setup-${VERSION}-win64.exe"
 InstallDir "$PROGRAMFILES64\T40Radar"
 InstallDirRegKey HKLM "Software\T40Radar" "InstallDir"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
-VIProductVersion "0.5.2.0"
+VIProductVersion "0.5.3.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${PRODUCT}"
 VIAddVersionKey /LANG=2052 "FileDescription" "T40 Radar offline installer"
-VIAddVersionKey /LANG=2052 "FileVersion" "0.5.2"
+VIAddVersionKey /LANG=2052 "FileVersion" "0.5.3"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Includes third-party software; see installed notices."
 !define MUI_ABORTWARNING
 !define MUI_ICON "assets\T40Radar.ico"

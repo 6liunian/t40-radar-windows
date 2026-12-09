@@ -21,7 +21,7 @@ class WorkspaceLayout:
 
     def _build_layout(self):
         self.frozen_snapshot=None;self.last_live_snapshot=None;self._last_draw=0;self.draw_seconds=.1
-        self.root.title('T40 点云工作台 · 0.5.2')
+        self.root.title('T40 点云工作台 · 0.5.3')
         self.root.geometry('1480x920');self.root.minsize(1080,700)
         self.root.configure(bg=BG)
         if not os.environ.get('RADAR_TEST_WINDOW'):

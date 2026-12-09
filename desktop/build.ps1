@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force $release | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
 & $Nsis /INPUTCHARSET UTF8 /V2 (Join-Path $PSScriptRoot 'installer.nsi')
 if ($LASTEXITCODE -ne 0) { throw 'NSIS failed' }
-$installer = Join-Path $release 'T40Radar-Setup-0.5.2-win64.exe'
+$installer = Join-Path $release 'T40Radar-Setup-0.5.3-win64.exe'
 $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText(($installer + '.sha256'), ($hash + '  ' + [IO.Path]::GetFileName($installer) + "`r`n"), [Text.Encoding]::ASCII)
 Get-Item -LiteralPath $installer | Select-Object FullName,Length

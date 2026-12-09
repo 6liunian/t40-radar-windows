@@ -12,7 +12,7 @@ import threading
 import time
 import traceback
 
-VERSION = '0.5.2'
+VERSION = '0.5.3'
 FROZEN = getattr(sys, 'frozen', False)
 BASE = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
 ASSETS = BASE / 'assets' if FROZEN else Path(__file__).parent / 'assets'
@@ -33,6 +33,11 @@ os.environ['RADAR_REMOTE_IP'] = '192.168.8.2'
 if FROZEN:
     os.environ['PATH'] = str(BASE) + os.pathsep + os.environ.get('PATH', '')
     DLL_COOKIE = os.add_dll_directory(str(BASE))
+else:
+    pcan_dir = PROJECT / 'windows' / 'pcan-basic-x64' / 'x64'
+    if pcan_dir.is_dir():
+        os.environ['PATH'] = str(pcan_dir) + os.pathsep + os.environ.get('PATH', '')
+        DLL_COOKIE = os.add_dll_directory(str(pcan_dir))
 
 
 def command(*args):
@@ -147,7 +152,7 @@ class Launcher:
     def check(self):
         output = RUNTIME / 'devices.json'
         output.unlink(missing_ok=True)
-        script = ASSETS / 'device_setup.ps1'
+        script = ASSETS / 'device_setup.ps1' if FROZEN else Path(__file__).with_name('device_setup.ps1')
         subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-Mode', 'Check', '-ResultPath', str(output)], creationflags=subprocess.CREATE_NO_WINDOW, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, timeout=50)
         if not output.exists():
             raise RuntimeError('设备检查没有完成，请查看日志或点击“修复设备配置”。')
@@ -217,7 +222,7 @@ class Launcher:
             quote = lambda value: "'" + str(value).replace("'", "''") + "'"
             result_path = RUNTIME / 'repair.json'
             result_path.unlink(missing_ok=True)
-            args = subprocess.list2cmdline(['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(ASSETS / 'device_setup.ps1'), '-Mode', 'Install', '-AppPath', sys.executable, '-ResultPath', str(result_path)])
+            args = subprocess.list2cmdline(['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(ASSETS / 'device_setup.ps1' if FROZEN else Path(__file__).with_name('device_setup.ps1')), '-Mode', 'Install', '-AppPath', sys.executable, '-ResultPath', str(result_path)])
             script = "$ErrorActionPreference='Stop'; try { $p=Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList " + quote(args) + " -Wait -PassThru; exit $p.ExitCode } catch { exit 5 }"
             try:
                 finished = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script], creationflags=subprocess.CREATE_NO_WINDOW, timeout=180)
@@ -269,11 +274,30 @@ class Launcher:
             state = self.backend_state()
             now = time.monotonic()
             marker = (state.get('pid'), state.get('udp_rx', 0))
+            previous_marker = self.last_backend_rx
+            udp_progress = (previous_marker is not None and marker[0] == previous_marker[0]
+                            and marker[1] > previous_marker[1])
             if state and marker != self.last_backend_rx:
                 self.last_backend_rx = marker
                 self.last_backend_progress = now
             dead = self.child is not None and self.child.poll() is not None
             stalled = now - self.backend_started > 45 and now - self.last_backend_progress > 20
+            # A timed-out recovery can receive real radar data later. Clear only
+            # its transport error, with fresh UDP/CAN and a confirmed stopped motor.
+            with self.panel.telemetry.lock:
+                telemetry = self.panel.telemetry
+                recovered = (not dead and state.get('state') == 'running' and udp_progress
+                             and telemetry.worker_ready and telemetry.transport_error
+                             and telemetry.last_udp_at > self.backend_started
+                             and 0 <= now - telemetry.last_udp_at < 2.5
+                             and telemetry.last_can_at > 0
+                             and 0 <= now - telemetry.last_can_at < 2.5
+                             and telemetry.last_rpm_at > 0
+                             and 0 <= now - telemetry.last_rpm_at < 2.5
+                             and not telemetry.motor_running and telemetry.actual_rpm == 0)
+                if recovered:
+                    telemetry.transport_error = ''
+                    print('LINK_RECOVERED late fresh UDP/CAN; motor remains stopped', flush=True)
             if (dead or stalled) and self.recovery_attempts < 2:
                 self.recovery_attempts += 1
                 self.transport_message(f'连接中断，正在停转并恢复无线链路（{self.recovery_attempts}/2）…')

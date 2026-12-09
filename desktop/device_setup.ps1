@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet('Install','Check','Remove')] [string]$Mode = 'Check',
     [string]$ResultPath,
     [string]$AppPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'T40Radar.exe')
@@ -8,6 +8,7 @@ $stateDir = Join-Path $env:ProgramData 'T40Radar'
 $statePath = Join-Path $stateDir 'adapter.json'
 $pendingPath = Join-Path $stateDir 'adapter-pending.json'
 $driverRoot = Join-Path $PSScriptRoot 'drivers'
+if (-not (Test-Path -LiteralPath $driverRoot)) { $driverRoot = Join-Path $PSScriptRoot 'assets\drivers' }
 $result = @{ok=$false; message=''; reboot=$false}
 
 function Run-Driver([string]$Exe, [string[]]$Arguments) {
